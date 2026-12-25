@@ -21,7 +21,7 @@ export default function About() {
         title="Más de 8 años convirtiendo ideas en productos web que escalan"
       />
 
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Reveal className="space-y-4 text-[15px] leading-relaxed text-muted">
           <p>
             Soy <strong className="text-fg">Bryan Oliveros Pérez</strong> (

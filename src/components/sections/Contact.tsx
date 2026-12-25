@@ -27,7 +27,7 @@ export default function Contact() {
   return (
     <section id="contacto" className="scroll-mt-24 py-10 sm:py-16">
       <Reveal>
-        <div className="surface-card relative overflow-hidden p-8 sm:p-12">
+        <div className="surface-card relative overflow-hidden p-4 sm:p-8 lg:p-12">
           <div className="absolute inset-x-0 top-0 h-1" style={{ background: "var(--grad)" }} />
           <div
             aria-hidden
@@ -38,7 +38,7 @@ export default function Contact() {
             }}
           />
 
-          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div className="relative grid gap-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center">
             <div>
               <p className="eyebrow">Contacto</p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
@@ -51,7 +51,7 @@ export default function Contact() {
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                <a href={`mailto:${profile.email}`} className="btn btn-primary max-w-full break-all text-center">
                   {profile.email}
                 </a>
                 <a href={socials.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
@@ -60,7 +60,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
               {links.map((l) => (
                 <a
                   key={l.key}
@@ -70,7 +70,7 @@ export default function Contact() {
                   className="flex items-center gap-3 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
                 >
                   <svg
-                    className="h-5 w-5 text-primary-ink"
+                    className="h-5 w-5 shrink-0 text-primary-ink"
                     viewBox={l.key === "whatsapp" ? "0 0 32 32" : "0 0 24 24"}
                     fill="currentColor"
                     aria-hidden

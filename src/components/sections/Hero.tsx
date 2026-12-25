@@ -15,9 +15,9 @@ import { profile } from "@/lib/content";
 export default function Hero() {
   return (
     <section className="relative pt-10 pb-10 sm:pt-14 sm:pb-16">
-      <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative grid items-center gap-10 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         {/* Texto */}
-        <div>
+        <div className="min-w-0">
           <p className="hero-in eyebrow" style={{ "--d": "0s" } as React.CSSProperties}>
             📍 {profile.location} · <span className="font-mono">@{profile.handle}</span>
           </p>
@@ -76,7 +76,7 @@ export default function Hero() {
               y aquí encima animan). El degradado ya da el borde difuminado. */}
           <div
             aria-hidden
-            className="hero-glow absolute -bottom-12 -left-12 -z-10 h-52 w-52 rounded-full"
+            className="hero-glow absolute bottom-0 left-0 sm:-bottom-8 sm:-left-8 -z-10 h-52 w-52 rounded-full"
             style={{
               background:
                 "radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(139,92,246,0.16) 45%, transparent 75%)",
@@ -84,7 +84,7 @@ export default function Hero() {
           />
           <div
             aria-hidden
-            className="hero-glow hero-glow--b absolute -right-12 -top-12 -z-10 h-44 w-44 rounded-full"
+            className="hero-glow hero-glow--b absolute right-0 top-0 sm:-right-8 sm:-top-8 -z-10 h-44 w-44 rounded-full"
             style={{
               background:
                 "radial-gradient(circle, rgba(240,145,59,0.42) 0%, rgba(240,145,59,0.15) 45%, transparent 75%)",

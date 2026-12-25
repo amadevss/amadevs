@@ -30,7 +30,7 @@ export default function ThemeToggle() {
       type="button"
       aria-label={mounted ? (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro") : "Cambiar tema"}
       onClick={toggle}
-      className="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-surface text-fg shadow-[var(--shadow-sm)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-strong bg-surface text-fg shadow-[var(--shadow-sm)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
     >
       {!mounted ? (
         <span className="block h-4 w-4 rounded-full bg-subtle/40" />
