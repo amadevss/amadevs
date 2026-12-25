@@ -1,31 +1,76 @@
+export type ProjectCategory = "product" | "open-source" | "client";
+
 export type Project = {
   title: string;
   url: string;
   description: string;
   tags: string[];
+  category?: ProjectCategory;
+  status?: string;
+  thumbnail?: string;
+  thumbnailType?: "screenshot" | "project-art";
+  color?: string;
+  linkVerified?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    title: "eLigue",
+    thumbnail: "/projects/eligue.webp", thumbnailType: "screenshot",
+    url: "https://www.eligue.com.mx/",
+    description: "Gestión de ligas deportivas: torneos, categorías, equipos, jornadas, resultados y estadísticas. Plataforma web y aplicación móvil para organizadores y coaches.",
+    tags: ["SaaS", "Next.js", "React Native", "Deporte"],
+    category: "product", status: "Producto", color: "#bef264",
+  },
+  {
+    title: "Connectados",
+    url: "https://www.connectados.tech/",
+    description: "Plataforma para conectar escuelas y colegios, facilitando la comunicación y la gestión educativa entre instituciones, docentes y familias.",
+    tags: ["SaaS", "Educación", "Dashboard"],
+    category: "product", status: "Producto", color: "#60a5fa", linkVerified: false,
+  },
+  {
+    title: "MCP AutoCAD",
+    thumbnail: "/projects/autocad-plan.webp", thumbnailType: "project-art",
+    url: "https://github.com/amadevss/mcpautocad",
+    description: "Conector independiente entre Claude y AutoCAD: dibujo asistido por IA, planos, cotas, capas y sólidos 3D. Incluye instalador para Windows.",
+    tags: ["MCP", "Python", "CAD", "IA"],
+    category: "open-source", status: "Código abierto", color: "#fb7185", linkVerified: true,
+  },
+  {
+    title: "ActiveCollab MCP",
+    url: "https://github.com/amadevss/activecolabmcp",
+    description: "Conector independiente para gestionar proyectos, tareas y tiempos de ActiveCollab desde Claude, con autenticación y los permisos de cada usuario.",
+    tags: ["MCP", "OAuth", "Next.js", "API"],
+    category: "open-source", status: "Código abierto", color: "#67e8f9", linkVerified: true,
+  },
+  {
+    title: "MCP Host",
+    url: "https://github.com/amadevss/mcp-host",
+    description: "Entorno de desarrollo para conectar servidores MCP, explorar herramientas y probar su ejecución, con un chat integrado mediante Gemini.",
+    tags: ["MCP", "Next.js", "Gemini", "Developer tools"],
+    category: "open-source", status: "Código abierto", color: "#c4b5fd", linkVerified: true,
+  },
+  {
+    title: "4n4 Cloud",
+    url: "https://github.com/amadevss/4n4-cloud",
+    description: "Herramienta de formación que guía el despliegue de n8n en cuentas propias de Render y Supabase, con flujos de ejemplo y alternativa local para Windows.",
+    tags: ["n8n", "Next.js", "Render", "Supabase"],
+    category: "open-source", status: "Proyecto educativo", color: "#fbbf24", linkVerified: true,
+  },
+  {
+    title: "Mensajería Pro",
+    url: "https://mensajeriapro.vercel.app/",
+    description: "Plataforma multi-organización de mensajería con gestión de usuarios y permisos; API de SMS y procesamiento de envíos en desarrollo.",
+    tags: ["Next.js", "PostgreSQL", "SMS", "SaaS"],
+    category: "product", status: "En desarrollo", color: "#34d399", linkVerified: false,
+  },
   {
     title: "CONCAAM",
     url: "https://www.concaam.org",
     description:
       "Confederación de Colegios y Asociaciones de Abogados de México: plataforma institucional que reúne organizaciones de todo el país para fortalecer el gremio y la ética profesional.",
     tags: ["Plataforma", "Institucional", "Next.js"],
-  },
-  {
-    title: "Connectados",
-    url: "https://www.connectados.tech/",
-    description:
-      "Plataforma para conectar escuelas y colegios, facilitando la comunicación y la gestión educativa entre instituciones, docentes y familias.",
-    tags: ["SaaS", "Educación", "Dashboard"],
-  },
-  {
-    title: "Eligue",
-    url: "https://www.eligue.com.mx/",
-    description:
-      "Plataforma deportiva para organizar ligas y torneos con seguimiento de estadísticas en tiempo real.",
-    tags: ["Plataforma", "Deporte", "Realtime"],
   },
   {
     title: "QommAdd",
@@ -43,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     title: "Fistor Sport",
+    thumbnail: "/projects/fistor.webp", thumbnailType: "screenshot",
     url: "https://fistorsport.com/",
     description:
       "Tienda y plataforma deportiva con equipamiento, ropa y accesorios para atletas.",
@@ -57,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     title: "Nelson Bar",
+    thumbnail: "/projects/nelson.webp", thumbnailType: "screenshot",
     url: "https://www.nelsonbar.com.mx/",
     description:
       "Bar y restaurante con menú digital, carta de cócteles y reservaciones en línea.",
@@ -64,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     title: "Herramientas IA Lab",
+    thumbnail: "/projects/ialab.webp", thumbnailType: "screenshot",
     url: "https://www.herramientasialab.com/",
     description:
       "Directorio curado de herramientas de inteligencia artificial para productividad y desarrollo.",
@@ -380,6 +428,8 @@ export const skillGroups: SkillGroup[] = [
       "Realtime y push notifications",
       "Auth (JWT, OAuth, Firebase)",
       "APIs REST y GraphQL",
+      "Model Context Protocol (MCP)",
+      "Automatización con n8n y agentes IA",
     ],
   },
   {
@@ -402,6 +452,8 @@ export const skillGroups: SkillGroup[] = [
       "Optimización SEO y rendimiento",
       "Git y GitHub",
       "Vercel, Render y Railway",
+      "Docker, Coolify y VPS",
+      "React Native y aplicaciones móviles",
     ],
   },
 ];
@@ -427,7 +479,7 @@ export const profile = {
   handle: "amadevs",
   roles: ["Desarrollador Full-stack", "Conferencista", "Consultor", "Profesor"],
   tagline:
-    "Más de 8 años construyendo software web escalable: desarrollo web, optimización de navegadores y rendimiento, diseño de requerimientos y arquitectura, dashboards, plataformas no-code y productos listos para producción, para usuarios de todos los niveles.",
+    "Más de 8 años construyendo software web escalable: desarrollo web, optimización de navegadores y rendimiento, diseño de requerimientos y arquitectura, dashboards, plataformas no-code y productos digitales. También construyo integraciones de IA, servidores MCP y aplicaciones móviles, y comparto herramientas de código abierto.",
   location: "Tijuana, México",
   availability: "Disponible para proyectos · viajo a nivel nacional e internacional",
   email: "grupoconnectados@gmail.com",

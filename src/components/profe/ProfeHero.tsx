@@ -8,8 +8,8 @@ const ROLES = ["Profesor de IA", "Conferencista", "Formador docente", "Consultor
 export default function ProfeHero() {
   return (
     <section id="inicio" className="relative scroll-mt-24 pt-10 pb-10 sm:pt-14 sm:pb-16">
-      <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
+      <div className="relative grid items-center gap-10 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div className="min-w-0">
           <p className="hero-in eyebrow" style={{ "--d": "0s" } as React.CSSProperties}>
             🎓 Docencia e inteligencia artificial
           </p>
@@ -69,7 +69,7 @@ export default function ProfeHero() {
         <div className="relative mx-auto w-full max-w-sm">
           <div
             aria-hidden
-            className="hero-glow absolute -bottom-12 -left-12 -z-10 h-52 w-52 rounded-full"
+            className="hero-glow absolute bottom-0 left-0 sm:-bottom-8 sm:-left-8 -z-10 h-52 w-52 rounded-full"
             style={{
               background:
                 "radial-gradient(circle, rgba(249,115,22,0.42) 0%, rgba(249,115,22,0.15) 45%, transparent 75%)",
@@ -77,7 +77,7 @@ export default function ProfeHero() {
           />
           <div
             aria-hidden
-            className="hero-glow hero-glow--b absolute -right-12 -top-12 -z-10 h-44 w-44 rounded-full"
+            className="hero-glow hero-glow--b absolute right-0 top-0 sm:-right-8 sm:-top-8 -z-10 h-44 w-44 rounded-full"
             style={{
               background:
                 "radial-gradient(circle, rgba(245,158,11,0.4) 0%, rgba(245,158,11,0.14) 45%, transparent 75%)",

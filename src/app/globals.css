@@ -193,6 +193,7 @@ body {
 .eyebrow::before {
   content: "";
   width: 1.75rem;
+  flex-shrink: 0;
   height: 1px;
   background: var(--grad);
 }
@@ -392,6 +393,9 @@ body {
 .rotating-roles {
   position: relative;
   display: inline-grid;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   overflow: hidden;
   vertical-align: bottom;
   line-height: 1.25;

@@ -63,7 +63,7 @@ export default function HeaderClient({ nav = NAV, brandClassName = DEFAULT_BRAND
   return (
     <header className="sticky top-0 z-50" style={{ viewTransitionName: "site-header" }}>
       <div
-        className={`mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 transition-all duration-300 sm:px-6 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 transition-all duration-300 sm:px-6 ${
           scrolled
             ? "mt-3 mb-2 rounded-full border border-border bg-surface py-2 shadow-[var(--shadow-md)]"
             : "mt-3 border border-transparent py-4"
@@ -78,25 +78,25 @@ export default function HeaderClient({ nav = NAV, brandClassName = DEFAULT_BRAND
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0 xl:flex">
           {desktopNav.map((item) => (
             <Link
               key={item.href}
               href={to(item.href)}
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted transition hover:bg-primary-soft hover:text-fg"
+              className="rounded-full px-2.5 py-2 whitespace-nowrap text-sm font-medium text-muted transition hover:bg-primary-soft hover:text-fg"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2"> 
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <Link
             href={to("/agenda")}
-            className=" shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] inline-flex"
+            className=" shrink-0 rounded-full px-2.5 py-1.5 text-xs sm:px-3.5 sm:text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] inline-flex"
             style={{ background: "var(--grad)" }}
           >
-            Agenda una sesión
+            <span className="sm:hidden">Agenda</span><span className="hidden sm:inline">Agenda una sesión</span>
           </Link>
           <ThemeToggle />
           <Link
@@ -108,10 +108,10 @@ export default function HeaderClient({ nav = NAV, brandClassName = DEFAULT_BRAND
           </Link>
           <button
             type="button"
-            aria-label="Abrir menú"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-strong bg-surface lg:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-strong bg-surface xl:hidden"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {open ? (
@@ -125,7 +125,7 @@ export default function HeaderClient({ nav = NAV, brandClassName = DEFAULT_BRAND
       </div>
 
       {open && (
-        <div className="mx-auto mt-1 max-w-5xl px-5 lg:hidden">
+        <div className="mx-auto mt-1 max-w-5xl px-5 xl:hidden">
           <nav className="flex flex-col gap-1 rounded-2xl border border-border bg-surface p-2 shadow-[var(--shadow-lg)]">
             {nav.map((item) => (
               <Link
