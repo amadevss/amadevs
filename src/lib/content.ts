@@ -8,7 +8,8 @@ export type Project = {
   category?: ProjectCategory;
   status?: string;
   thumbnail?: string;
-  thumbnailType?: "screenshot" | "project-art";
+  thumbnailType?: "screenshot" | "local-screenshot" | "project-art" | "illustration";
+  thumbnailAlt?: string;
   color?: string;
   linkVerified?: boolean;
 };
@@ -24,6 +25,8 @@ export const projects: Project[] = [
   },
   {
     title: "Connectados",
+    thumbnail: "/projects/connectados.webp", thumbnailType: "illustration",
+    thumbnailAlt: "Ilustración de Connectados: instituciones, familias y docentes conectados.",
     url: "https://www.connectados.tech/",
     description: "Plataforma para conectar escuelas y colegios, facilitando la comunicación y la gestión educativa entre instituciones, docentes y familias.",
     tags: ["SaaS", "Educación", "Dashboard"],
@@ -39,6 +42,8 @@ export const projects: Project[] = [
   },
   {
     title: "ActiveCollab MCP",
+    thumbnail: "/projects/activecollab.webp", thumbnailType: "local-screenshot",
+    thumbnailAlt: "Portada local de ActiveCollab MCP, con URL y tareas de ejemplo ficticias.",
     url: "https://github.com/amadevss/activecolabmcp",
     description: "Conector independiente para gestionar proyectos, tareas y tiempos de ActiveCollab desde Claude, con autenticación y los permisos de cada usuario.",
     tags: ["MCP", "OAuth", "Next.js", "API"],
@@ -46,6 +51,8 @@ export const projects: Project[] = [
   },
   {
     title: "MCP Host",
+    thumbnail: "/projects/mcp-host.webp", thumbnailType: "local-screenshot",
+    thumbnailAlt: "Vista local de MCP Host, preparada para añadir un servidor MCP de prueba.",
     url: "https://github.com/amadevss/mcp-host",
     description: "Entorno de desarrollo para conectar servidores MCP, explorar herramientas y probar su ejecución, con un chat integrado mediante Gemini.",
     tags: ["MCP", "Next.js", "Gemini", "Developer tools"],
@@ -53,6 +60,8 @@ export const projects: Project[] = [
   },
   {
     title: "4n4 Cloud",
+    thumbnail: "/projects/4n4-cloud.webp", thumbnailType: "local-screenshot",
+    thumbnailAlt: "Portada local de 4n4 Cloud con pasos de instalación de n8n, sin sesión iniciada.",
     url: "https://github.com/amadevss/4n4-cloud",
     description: "Herramienta de formación que guía el despliegue de n8n en cuentas propias de Render y Supabase, con flujos de ejemplo y alternativa local para Windows.",
     tags: ["n8n", "Next.js", "Render", "Supabase"],
@@ -60,6 +69,8 @@ export const projects: Project[] = [
   },
   {
     title: "Mensajería Pro",
+    thumbnail: "/projects/mensajeria-pro.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Portada pública de Mensajería Pro con un ejemplo ilustrativo de mensaje SMS.",
     url: "https://mensajeriapro.vercel.app/",
     description: "Plataforma multi-organización de mensajería con gestión de usuarios y permisos; API de SMS y procesamiento de envíos en desarrollo.",
     tags: ["Next.js", "PostgreSQL", "SMS", "SaaS"],
@@ -67,6 +78,8 @@ export const projects: Project[] = [
   },
   {
     title: "CONCAAM",
+    thumbnail: "/projects/concaam.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Página pública del Código de Ética Profesional de CONCAAM.",
     url: "https://www.concaam.org",
     description:
       "Confederación de Colegios y Asociaciones de Abogados de México: plataforma institucional que reúne organizaciones de todo el país para fortalecer el gremio y la ética profesional.",
@@ -74,6 +87,8 @@ export const projects: Project[] = [
   },
   {
     title: "QommAdd",
+    thumbnail: "/projects/qommadd.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Portada pública de QommAdd con búsqueda y categorías, sin otorgar ubicación.",
     url: "https://qommadd.com/",
     description:
       "Plataforma de comunidad y publicidad local para negocios y emprendedores.",
@@ -81,6 +96,8 @@ export const projects: Project[] = [
   },
   {
     title: "Area 51 PV",
+    thumbnail: "/projects/area51.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Pantalla pública de inicio de sesión de Area 51 PV, sin cuenta ni datos ingresados.",
     url: "https://area-51-pv.vercel.app/",
     description:
       "Sistema de punto de venta (POS) a medida para un comercio de computadoras en Tijuana.",
@@ -96,6 +113,8 @@ export const projects: Project[] = [
   },
   {
     title: "Clínica Dental Luz",
+    thumbnail: "/projects/dental-luz.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Pantalla pública de consulta de reservaciones de Clínica Dental Luz con formulario vacío.",
     url: "https://clinicadentalluz.vercel.app/",
     description:
       "Clínica dental con agenda de citas en línea, catálogo de servicios y atención personalizada.",
@@ -119,6 +138,8 @@ export const projects: Project[] = [
   },
   {
     title: "IBFK",
+    thumbnail: "/projects/ibfk.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Portada del Instituto Bilingüe Frida Kahlo con el edificio y el título del colegio.",
     url: "https://www.ibfk.edu.mx/",
     description:
       "Landing del Colegio Bilingüe Frida Kahlo, institución educativa con formación bilingüe.",
@@ -126,6 +147,8 @@ export const projects: Project[] = [
   },
   {
     title: "Custos Dei",
+    thumbnail: "/projects/custos-dei.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Portada de Colegio Custos Dei, con el edificio y el lema Formando con Fe y Excelencia.",
     url: "https://www.custosdei.edu.mx/",
     description:
       "Landing de institución educativa católica con formación académica y valores de fe.",
@@ -133,6 +156,8 @@ export const projects: Project[] = [
   },
   {
     title: "CEIST",
+    thumbnail: "/projects/ceist.webp", thumbnailType: "screenshot",
+    thumbnailAlt: "Portada pública compacta de CEIST Universidad, sin fotografías de personas.",
     url: "https://www.ceist.edu.mx/",
     description:
       "Landing de institución educativa de nivel superior con programas tecnológicos y científicos.",
