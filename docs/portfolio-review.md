@@ -4,7 +4,7 @@ The landing and its public shared header/teacher layout are updated. Agenda, pur
 
 ## Thumbnail provenance
 
-Reviewed, signed-out public top-of-page captures on December 24, 2026 (Tijuana): eLigue, Fistor Sport, Nelson Bar, Herramientas IA Lab. The AutoCAD plan is the authored example in the public `amadevss/mcpautocad` repository (`docs/img/ejemplo-plano.png`); it is labeled project art, not a live application screenshot. WebP thumbnails are local, modest in size and have an error fallback. Remaining cards deliberately use a visually consistent labeled project cover, not a fake screenshot. No logged-in session, private client data or photos of minors are included. Connectados and Mensajería Pro targets are retained in data but not clickable until verified from a reliable connection; the first could not be loaded, the latter gave a 200 header but timed out on body.
+Reviewed, signed-out public top-of-page captures on December 24, 2026 (Tijuana): eLigue, Fistor Sport, Nelson Bar, Herramientas IA Lab. The AutoCAD plan is the authored example in the public `amadevss/mcpautocad` repository (`docs/img/ejemplo-plano.png`); it is labeled project art, not a live application screenshot. WebP thumbnails are local, modest in size and have an error fallback. Remaining cards used consistent project covers when PR #16 was created; the follow-up populates the gallery. See [portfolio-thumbnails.md](portfolio-thumbnails.md) for per-card provenance. No logged-in session, private client data or photos of minors are included. Connectados and Mensajería Pro targets are retained in data but not clickable until verified from a reliable connection; the first could not be loaded, the latter gave a 200 header but timed out on body.
 
 ## Regression checks
 

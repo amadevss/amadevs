@@ -4,18 +4,19 @@ import { useState } from "react";
 import Image from "next/image";
 import type { Project } from "@/lib/content";
 
-export default function ProjectCard({ title, url, description, tags, thumbnail, thumbnailType, status, category, color, linkVerified }: Project) {
+export default function ProjectCard({ title, url, description, tags, thumbnail, thumbnailType, thumbnailAlt, status, category, color, linkVerified }: Project) {
   const [failed, setFailed] = useState(false);
   const host = new URL(url).hostname;
   const isRepo = host === "github.com";
   const hasThumbnail = thumbnail && !failed;
+  const thumbnailLabel = thumbnailType === "screenshot" ? "Captura pública" : thumbnailType === "local-screenshot" ? "Captura local" : thumbnailType === "illustration" ? "Ilustración" : "Imagen del proyecto";
   const linkAvailable = linkVerified !== false;
   const monogram = title.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
   const accent = color || "#a5b4fc";
   const preview = (
     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121624] text-white">
       {hasThumbnail ? (
-        <Image src={thumbnail} alt={thumbnailType === "screenshot" ? `Captura pública de ${title}` : `Imagen de ${title}`} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 320px" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.025]" onError={() => setFailed(true)} />
+        <Image src={thumbnail} alt={thumbnailAlt ?? `${thumbnailLabel} de ${title}`} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 320px" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.025]" onError={() => setFailed(true)} />
       ) : (
         <div className="absolute inset-0 flex flex-col items-start justify-between p-5 sm:p-6" style={{ background: `radial-gradient(ellipse at 95% 0%, ${accent}38, transparent 65%), linear-gradient(145deg, #141827, #20263c)` }}>
           <span className="grid h-12 w-12 place-items-center rounded-xl border border-white/20 bg-white/10 font-display text-lg font-bold" style={{ color: accent }}>{monogram}</span>
@@ -25,7 +26,7 @@ export default function ProjectCard({ title, url, description, tags, thumbnail, 
           </div>
         </div>
       )}
-      <span className="absolute right-2.5 top-2.5 rounded-full bg-[#111827]/90 px-2.5 py-1 text-[10px] font-semibold text-white">{hasThumbnail ? (thumbnailType === "screenshot" ? "Captura pública" : "Imagen del proyecto") : "Portada"}</span>
+      <span className="absolute right-2.5 top-2.5 rounded-full bg-[#111827]/90 px-2.5 py-1 text-[10px] font-semibold text-white">{hasThumbnail ? thumbnailLabel : "Portada"}</span>
     </div>
   );
   return (
