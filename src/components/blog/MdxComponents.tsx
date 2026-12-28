@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
+import CopyForAgent from "./CopyForAgent";
 
 type CodeProps = ComponentPropsWithoutRef<"code"> & { children?: ReactNode };
 
@@ -17,6 +18,10 @@ function Pre(props: ComponentPropsWithoutRef<"pre">) {
   const code = isCodeElement(children) ? children : null;
   const className = code?.props.className ?? "";
   const isDiff = /language-diff\b/.test(className);
+
+  if (/language-agent\b/.test(className)) {
+    return <CopyForAgent context={String(code?.props.children ?? "").replace(/\n$/, "")} />;
+  }
 
   if (!isDiff) return <pre {...rest}>{children}</pre>;
 
