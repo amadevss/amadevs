@@ -1,4 +1,4 @@
-import type { QueryResultRow } from "@vercel/postgres";
+import type { QueryResultRow } from "pg";
 import { db, sql as rawSql } from "@/lib/db";
 import {
   COURSE_PAYMENTS_SCHEMA_SQL,
