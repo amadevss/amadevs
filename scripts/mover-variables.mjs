@@ -5,7 +5,7 @@
 
 const RAMA = "mover-variables";
 const COOLIFY = "https://vps.bryanoliveros.com";
-const APP_UUID = "edypybacxueskq7minwpg39f";
+const APP_UUID = "mxqmd8xjdd0wjituhs6orybj";
 const NOMBRES = ["DASHBOARD_USERNAME", "DASHBOARD_PASSWORD", "DASHBOARD_SESSION_SECRET", "MEDIA_S3_ACCESS_KEY", "MEDIA_S3_SECRET_KEY", "MEDIA_S3_REGION", "STRIPE_SECRET_KEY_LIVE", "STRIPE_SECRET_KEY_TEST", "STRIPE_WEBHOOK_SECRET", "CRON_SECRET", "BLOB_READ_WRITE_TOKEN"];
 // La base que hoy usa la app. Llega a Coolify como ORIGEN_DATABASE_URL.
 const BASE_ORIGEN = ["POSTGRES_URL_NON_POOLING", "POSTGRES_URL"];
