@@ -644,6 +644,15 @@ body {
   margin: 0 !important;
 }
 
+/* El estilo del código en línea no aplica dentro de los bloques <pre>:
+   sin esto, el texto claro del bloque queda sobre un fondo claro. */
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
 .diff-line {
   display: block;
   padding-inline: 0.5em;
