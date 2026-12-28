@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { head } from "@vercel/blob";
+import { headCourseFile } from "@/lib/cursos/storage";
 import { deleteBlobs, hasDashboardSession } from "@/lib/cursos/server";
 import { setCourseCover } from "@/lib/cursos/queries";
 import { coverFolder } from "@/lib/cursos/shared";
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   const pathname = String(body?.pathname ?? "");
   if (!pathname.startsWith(coverFolder(id))) return bad("Archivo inválido");
   try {
-    const meta = await head(pathname);
+    const meta = await headCourseFile(pathname);
     if (!meta.contentType.startsWith("image/")) return bad("La portada debe ser una imagen");
     const old = await setCourseCover(id, pathname);
     if (old && old !== pathname) await deleteBlobs([old]);

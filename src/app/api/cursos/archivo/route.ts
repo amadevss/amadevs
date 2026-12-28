@@ -3,7 +3,8 @@ import { issueSignedToken, presignUrl } from "@vercel/blob";
 import { canStudentSeeFile } from "@/lib/cursos/queries";
 import { hasDashboardSession } from "@/lib/cursos/server";
 import { getCurrentStudent } from "@/lib/cursos/students";
-import { COVER_PREFIX, MATERIAL_PREFIX, SUBMISSION_PREFIX } from "@/lib/cursos/shared";
+import { COVER_PREFIX, MATERIAL_PREFIX, SUBMISSION_PREFIX, safeFilename } from "@/lib/cursos/shared";
+import { headObject, mediaConfigured, presignDownload } from "@/lib/media/s3";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,6 +33,15 @@ export async function GET(req: NextRequest) {
   if (!allowed) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
 
   try {
+    // Los archivos nuevos están en S3; los anteriores siguen en Blob.
+    if (mediaConfigured() && !pathname.split("/").includes("..") && (await headObject(pathname).catch(() => null))) {
+      const url = await presignDownload(
+        pathname,
+        LINK_TTL_MS / 1000,
+        download ? { "response-content-disposition": `attachment; filename="${safeFilename(pathname.split("/").pop() ?? "")}"` } : undefined,
+      );
+      return NextResponse.redirect(url, { status: 302, headers: { "cache-control": "private, max-age=600" } });
+    }
     const validUntil = Date.now() + LINK_TTL_MS;
     const token = await issueSignedToken({ pathname, operations: ["get"], validUntil });
     const { presignedUrl } = await presignUrl(token, {

@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   images: {
+    // El plan gratuito de Vercel ya no optimiza imágenes nuevas: se sirven como están.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
