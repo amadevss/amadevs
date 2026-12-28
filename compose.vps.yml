@@ -1,0 +1,98 @@
+# Todo lo de este proyecto en el VPS: la app, su base y la copia de datos desde Neon.
+# La imagen la compila GitHub Actions; el VPS no compila nada.
+services:
+  app:
+    image: ghcr.io/amadevss/amadevs:latest
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      - "POSTGRES_URL=postgresql://app:${SERVICE_PASSWORD_DB}@db:5432/app"
+      - "NEXT_PUBLIC_SITE_URL=https://www.bryanoliveros.com"
+      - "MEDIA_S3_ENDPOINT=https://s3.bryanoliveros.com"
+      - "MEDIA_S3_BUCKET=cursos"
+      - "STRIPE_MODE=live"
+      - "DASHBOARD_USERNAME=${DASHBOARD_USERNAME}"
+      - "DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD}"
+      - "DASHBOARD_SESSION_SECRET=${DASHBOARD_SESSION_SECRET}"
+      - "MEDIA_S3_ACCESS_KEY=${MEDIA_S3_ACCESS_KEY}"
+      - "MEDIA_S3_SECRET_KEY=${MEDIA_S3_SECRET_KEY}"
+      - "MEDIA_S3_REGION=${MEDIA_S3_REGION}"
+      - "STRIPE_SECRET_KEY_LIVE=${STRIPE_SECRET_KEY_LIVE}"
+      - "STRIPE_SECRET_KEY_TEST=${STRIPE_SECRET_KEY_TEST}"
+      - "STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}"
+      - "CRON_SECRET=${CRON_SECRET}"
+      - "BLOB_READ_WRITE_TOKEN=${BLOB_READ_WRITE_TOKEN}"
+    depends_on:
+      copia:
+        condition: service_completed_successfully
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${SERVICE_PASSWORD_DB}
+      - POSTGRES_DB=app
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  copia:
+    image: postgres:18-alpine
+    restart: "no"
+    exclude_from_hc: true
+    environment:
+      - ORIGEN_DATABASE_URL=${ORIGEN_DATABASE_URL}
+      - DESTINO=postgresql://app:${SERVICE_PASSWORD_DB}@db:5432/app
+      - RECOPIAR=${RECOPIAR}
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        set -o pipefail
+        if [ -z "$${ORIGEN_DATABASE_URL:-}" ]; then echo "[copia] todavia no llega la base de origen"; exit 0; fi
+        lista="select format('%I.%I', schemaname, tablename) from pg_tables where schemaname not in ('pg_catalog','information_schema') order by 1"
+        tablas=$$(psql "$$DESTINO" -tAc "select count(*) from pg_tables where schemaname not in ('pg_catalog','information_schema')")
+        if [ "$$tablas" = "0" ] || [ "$${RECOPIAR:-}" = "1" ]; then
+          echo "[copia] copiando"
+          pg_dump --no-owner --no-acl --clean --if-exists "$$ORIGEN_DATABASE_URL" | psql -q -v ON_ERROR_STOP=0 "$$DESTINO" >/dev/null
+        else
+          echo "[copia] la base ya tiene tablas, no se toca"
+        fi
+        psql "$$ORIGEN_DATABASE_URL" -tAc "$$lista" > /tmp/tablas
+        while read -r t; do
+          a=$$(psql "$$ORIGEN_DATABASE_URL" -tAc "select count(*) from $$t" </dev/null)
+          b=$$(psql "$$DESTINO" -tAc "select count(*) from $$t" </dev/null 2>/dev/null || echo FALTA)
+          if [ "$$a" = "$$b" ]; then e=ok; else e=DIFIERE; fi
+          echo "[copia] $$t origen=$$a destino=$$b $$e"
+        done < /tmp/tablas
+        echo "[copia] terminado"
+
+  cron:
+    image: alpine:3
+    restart: unless-stopped
+    environment:
+      - CRON_SECRET=${CRON_SECRET}
+    depends_on:
+      - app
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          sleep 600
+          wget -qO- --header="Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/release-holds || true
+          echo
+        done
+
+volumes:
+  db-data:
+
