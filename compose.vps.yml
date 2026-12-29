@@ -1,4 +1,4 @@
-# La app en el VPS. La base es un recurso aparte en Coolify; "db" y "mudanza" son temporales.
+# La app en el VPS. La base es un recurso aparte en Coolify.
 # La imagen la compila GitHub Actions; el VPS no compila nada.
 services:
   app:
@@ -22,64 +22,9 @@ services:
       - "STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}"
       - "CRON_SECRET=${CRON_SECRET}"
       - "BLOB_READ_WRITE_TOKEN=${BLOB_READ_WRITE_TOKEN}"
-    depends_on:
-      mudanza:
-        condition: service_completed_successfully
     networks:
       - default
       - coolify
-
-  db:
-    image: postgres:18-alpine
-    restart: unless-stopped
-    environment:
-      - POSTGRES_USER=app
-      - POSTGRES_PASSWORD=${SERVICE_PASSWORD_DB}
-      - POSTGRES_DB=app
-    volumes:
-      - db-data:/var/lib/postgresql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d app"]
-      interval: 5s
-      timeout: 5s
-      retries: 30
-
-  mudanza:
-    image: postgres:18-alpine
-    restart: "no"
-    exclude_from_hc: true
-    environment:
-      - ORIGEN=postgresql://app:${SERVICE_PASSWORD_DB}@db:5432/app
-      - "DESTINO=${URL_BASE_NUEVA}"
-    depends_on:
-      db:
-        condition: service_healthy
-    networks:
-      - default
-      - coolify
-    command:
-      - sh
-      - -c
-      - |
-        set -eu
-        set -o pipefail
-        marca=$$(psql "$$DESTINO" -tAc "select coalesce(shobj_description(oid,'pg_database'),'') from pg_database where datname=current_database()")
-        if [ "$$marca" = "mudada" ]; then echo "[mudanza] ya estaba hecha, no se toca"; exit 0; fi
-        echo "[mudanza] copiando"
-        pg_dump --no-owner --no-acl --clean --if-exists "$$ORIGEN" | psql -q -v ON_ERROR_STOP=0 "$$DESTINO" >/dev/null
-        lista="select format('%I.%I', schemaname, tablename) from pg_tables where schemaname not in ('pg_catalog','information_schema') order by 1"
-        psql "$$ORIGEN" -tAc "$$lista" > /tmp/tablas
-        [ -s /tmp/tablas ] || { echo "[mudanza] el origen no tiene tablas, me detengo"; exit 1; }
-        fallas=0
-        while read -r t; do
-          a=$$(psql "$$ORIGEN" -tAc "select count(*) from $$t" </dev/null)
-          b=$$(psql "$$DESTINO" -tAc "select count(*) from $$t" </dev/null 2>/dev/null || echo FALTA)
-          if [ "$$a" = "$$b" ]; then e=ok; else e=DIFIERE; fallas=$$((fallas+1)); fi
-          echo "[mudanza] $$t origen=$$a destino=$$b $$e"
-        done < /tmp/tablas
-        if [ "$$fallas" != "0" ]; then echo "[mudanza] $$fallas tablas difieren, la app no arranca"; exit 1; fi
-        psql "$$DESTINO" -qc "do \$$\$$ begin execute format('comment on database %I is %L', current_database(), 'mudada'); end \$$\$$"
-        echo "[mudanza] terminada"
 
   cron:
     image: alpine:3
@@ -97,9 +42,6 @@ services:
           wget -qO- --header="Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/release-holds || true
           echo
         done
-
-volumes:
-  db-data:
 
 networks:
   coolify:
