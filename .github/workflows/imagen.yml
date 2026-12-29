@@ -61,4 +61,4 @@ jobs:
             echo "Faltan COOLIFY_WEBHOOK y COOLIFY_TOKEN: la imagen quedó publicada, sin desplegar."
             exit 0
           fi
-          curl --fail --silent --show-error --request GET "$WEBHOOK" --header "Authorization: Bearer $TOKEN"
+          curl --fail --silent --show-error --request POST "$WEBHOOK" --header "Authorization: Bearer $TOKEN"
