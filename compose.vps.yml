@@ -1,4 +1,4 @@
-# Todo lo de este proyecto en el VPS: la app, su base y la copia de datos desde Neon.
+# La app en el VPS. La base es un recurso aparte en Coolify; "db" y "mudanza" son temporales.
 # La imagen la compila GitHub Actions; el VPS no compila nada.
 services:
   app:
@@ -6,7 +6,7 @@ services:
     pull_policy: always
     restart: unless-stopped
     environment:
-      - "POSTGRES_URL=postgresql://app:${SERVICE_PASSWORD_DB}@db:5432/app"
+      - "POSTGRES_URL=${URL_BASE_NUEVA:?pega la direccion interna de la base suelta}"
       - "NEXT_PUBLIC_SITE_URL=https://www.bryanoliveros.com"
       - "MEDIA_S3_ENDPOINT=https://s3.bryanoliveros.com"
       - "MEDIA_S3_BUCKET=cursos"
@@ -23,8 +23,11 @@ services:
       - "CRON_SECRET=${CRON_SECRET}"
       - "BLOB_READ_WRITE_TOKEN=${BLOB_READ_WRITE_TOKEN}"
     depends_on:
-      copia:
+      mudanza:
         condition: service_completed_successfully
+    networks:
+      - default
+      - coolify
 
   db:
     image: postgres:18-alpine
@@ -41,40 +44,42 @@ services:
       timeout: 5s
       retries: 30
 
-  copia:
+  mudanza:
     image: postgres:18-alpine
     restart: "no"
     exclude_from_hc: true
     environment:
-      - ORIGEN_DATABASE_URL=${ORIGEN_DATABASE_URL}
-      - DESTINO=postgresql://app:${SERVICE_PASSWORD_DB}@db:5432/app
-      - RECOPIAR=${RECOPIAR}
+      - ORIGEN=postgresql://app:${SERVICE_PASSWORD_DB}@db:5432/app
+      - "DESTINO=${URL_BASE_NUEVA}"
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+      - coolify
     command:
       - sh
       - -c
       - |
         set -eu
         set -o pipefail
-        if [ -z "$${ORIGEN_DATABASE_URL:-}" ]; then echo "[copia] todavia no llega la base de origen"; exit 0; fi
+        marca=$$(psql "$$DESTINO" -tAc "select coalesce(shobj_description(oid,'pg_database'),'') from pg_database where datname=current_database()")
+        if [ "$$marca" = "mudada" ]; then echo "[mudanza] ya estaba hecha, no se toca"; exit 0; fi
+        echo "[mudanza] copiando"
+        pg_dump --no-owner --no-acl --clean --if-exists "$$ORIGEN" | psql -q -v ON_ERROR_STOP=0 "$$DESTINO" >/dev/null
         lista="select format('%I.%I', schemaname, tablename) from pg_tables where schemaname not in ('pg_catalog','information_schema') order by 1"
-        tablas=$$(psql "$$DESTINO" -tAc "select count(*) from pg_tables where schemaname not in ('pg_catalog','information_schema')")
-        if [ "$$tablas" = "0" ] || [ "$${RECOPIAR:-}" = "1" ]; then
-          echo "[copia] copiando"
-          pg_dump --no-owner --no-acl --clean --if-exists "$$ORIGEN_DATABASE_URL" | psql -q -v ON_ERROR_STOP=0 "$$DESTINO" >/dev/null
-        else
-          echo "[copia] la base ya tiene tablas, no se toca"
-        fi
-        psql "$$ORIGEN_DATABASE_URL" -tAc "$$lista" > /tmp/tablas
+        psql "$$ORIGEN" -tAc "$$lista" > /tmp/tablas
+        [ -s /tmp/tablas ] || { echo "[mudanza] el origen no tiene tablas, me detengo"; exit 1; }
+        fallas=0
         while read -r t; do
-          a=$$(psql "$$ORIGEN_DATABASE_URL" -tAc "select count(*) from $$t" </dev/null)
+          a=$$(psql "$$ORIGEN" -tAc "select count(*) from $$t" </dev/null)
           b=$$(psql "$$DESTINO" -tAc "select count(*) from $$t" </dev/null 2>/dev/null || echo FALTA)
-          if [ "$$a" = "$$b" ]; then e=ok; else e=DIFIERE; fi
-          echo "[copia] $$t origen=$$a destino=$$b $$e"
+          if [ "$$a" = "$$b" ]; then e=ok; else e=DIFIERE; fallas=$$((fallas+1)); fi
+          echo "[mudanza] $$t origen=$$a destino=$$b $$e"
         done < /tmp/tablas
-        echo "[copia] terminado"
+        if [ "$$fallas" != "0" ]; then echo "[mudanza] $$fallas tablas difieren, la app no arranca"; exit 1; fi
+        psql "$$DESTINO" -qc "do \$$\$$ begin execute format('comment on database %I is %L', current_database(), 'mudada'); end \$$\$$"
+        echo "[mudanza] terminada"
 
   cron:
     image: alpine:3
@@ -96,3 +101,6 @@ services:
 volumes:
   db-data:
 
+networks:
+  coolify:
+    external: true
