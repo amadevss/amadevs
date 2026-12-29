@@ -1,5 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { del } from "@vercel/blob";
+import { deleteMedia } from "@/lib/media/s3";
 import { DASHBOARD_COOKIE, isValidSessionToken } from "@/lib/dashboardAuth";
 
 export async function hasDashboardSession(): Promise<boolean> {
@@ -16,9 +17,10 @@ export async function coursesBasePath(): Promise<string> {
   return host.startsWith("cursos.") ? "" : "/cursos";
 }
 
-/** Borra archivos de Blob sin romper el flujo si alguno falla. */
+/** Borra archivos (S3 y Blob) sin romper el flujo si alguno falla. */
 export async function deleteBlobs(pathnames: string[]): Promise<void> {
   if (pathnames.length === 0) return;
+  await deleteMedia(pathnames);
   try {
     await del(pathnames);
   } catch (err) {

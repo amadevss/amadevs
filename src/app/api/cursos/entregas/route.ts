@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { head } from "@vercel/blob";
+import { headCourseFile } from "@/lib/cursos/storage";
 import {
   getEnrolledSession,
   getStudentSubmission,
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
   try {
     const withMeta = await Promise.all(
       files.map(async (f) => {
-        const meta = await head(f.pathname);
+        const meta = await headCourseFile(f.pathname);
         return {
           pathname: f.pathname,
           filename: f.filename || f.pathname.split("/").pop() || "archivo",

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hasDashboardSession } from "@/lib/cursos/server";
-import { head } from "@vercel/blob";
+import { headCourseFile } from "@/lib/cursos/storage";
 import { addMaterial, sessionExists } from "@/lib/cursos/queries";
 import { materialFolder } from "@/lib/cursos/shared";
 
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   if (!pathname.startsWith(materialFolder(id))) return bad("Archivo inválido");
   if (!(await sessionExists(id))) return bad("Sesión no encontrada", 404);
   try {
-    const meta = await head(pathname);
+    const meta = await headCourseFile(pathname);
     const material = await addMaterial(id, {
       pathname,
       filename: String(body?.filename ?? "").trim().slice(0, 200) || pathname.split("/").pop() || "archivo",

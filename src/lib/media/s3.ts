@@ -67,8 +67,21 @@ export function presignUpload(key: string, expiresSeconds = 6 * 60 * 60): Promis
 }
 
 /** URL temporal para reproducir o descargar un archivo privado. */
-export function presignDownload(key: string, expiresSeconds = 4 * 60 * 60): Promise<string> {
-  return presign(key, "GET", expiresSeconds);
+export function presignDownload(key: string, expiresSeconds = 4 * 60 * 60, extra?: Record<string, string>): Promise<string> {
+  return presign(key, "GET", expiresSeconds, extra);
+}
+
+/** Como presignUpload, pero la firma fija tipo y tamaño: no se puede subir algo más grande. */
+export async function presignSizedUpload(key: string, contentType: string, size: number): Promise<string> {
+  const c = mustConfig();
+  const url = objectUrl(c, key);
+  url.searchParams.set("X-Amz-Expires", String(6 * 60 * 60));
+  const signed = await c.client.sign(url.toString(), {
+    method: "PUT",
+    headers: { "content-type": contentType, "content-length": String(size) },
+    aws: { signQuery: true, allHeaders: true },
+  });
+  return signed.url;
 }
 
 /** Tamaño y tipo de un objeto, o null si no existe. */
