@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from "next/server";
  * Las rutas del sitio principal (blog, agenda, dashboard…) redirigen al dominio principal.
  */
 const SUBDOMAIN_SECTIONS = ["cursos", "profe"] as const;
-const MAIN_SITE_PATHS = ["/blog", "/agenda", "/dashboard", "/recibo"];
+const MAIN_SITE_PATHS = ["/blog", "/agenda", "/dashboard", "/recibo", "/shop"];
 const PROD_DOMAIN = "bryanoliveros.com";
 const DASHBOARD_PATH_HEADER = "x-dashboard-path";
 
